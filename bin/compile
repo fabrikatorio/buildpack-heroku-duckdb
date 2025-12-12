@@ -3,19 +3,13 @@
 BUILD_DIR=$1
 CACHE_DIR=$2
 
-# Use DUCKDB_VERSION env var if set, otherwise default to 1.4.2
-DUCKDB_VERSION="${DUCKDB_VERSION:-1.4.2}"
-export DUCKDB_VERSION
+export DUCKDB_VERSION="${DUCKDB_VERSION:-1.4.2}"
 
 echo "-----> Installing DuckDB CLI v${DUCKDB_VERSION}"
 
+curl -fsSL https://install.duckdb.org | sh
+
 mkdir -p "${BUILD_DIR}/bin"
-mkdir -p "${BUILD_DIR}/.local/bin"
+cp ~/.duckdb/cli/${DUCKDB_VERSION}/duckdb "${BUILD_DIR}/bin/duckdb"
 
-# Run installer with BUILD_DIR as HOME so it installs there
-HOME="${BUILD_DIR}" curl -fsSL https://install.duckdb.org | sh
-
-# Symlink to bin directory for PATH access
-ln -sf "${BUILD_DIR}/.duckdb/cli/latest/duckdb" "${BUILD_DIR}/bin/duckdb"
-
-echo "-----> DuckDB CLI installed to /app/bin/duckdb"
+echo "-----> DuckDB CLI v${DUCKDB_VERSION} installed"
