@@ -1,0 +1,17 @@
+#!/usr/bin/env bash
+
+BUILD_DIR=$1
+CACHE_DIR=$2
+
+DUCKDB_VERSION="1.4.2"
+DUCKDB_URL="https://github.com/duckdb/duckdb/releases/download/v${DUCKDB_VERSION}/duckdb_cli-linux-amd64.zip"
+
+echo "-----> Installing DuckDB CLI v${DUCKDB_VERSION}"
+
+mkdir -p "${BUILD_DIR}/bin"
+
+curl -sL "${DUCKDB_URL}" -o /tmp/duckdb.zip
+unzip -q /tmp/duckdb.zip -d "${BUILD_DIR}/bin/"
+chmod +x "${BUILD_DIR}/bin/duckdb"
+
+echo "-----> DuckDB CLI installed to /app/bin/duckdb"
