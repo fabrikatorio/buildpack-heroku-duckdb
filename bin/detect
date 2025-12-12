@@ -1,0 +1,3 @@
+#!/usr/bin/env bash
+echo "duckdb"
+exit 0
