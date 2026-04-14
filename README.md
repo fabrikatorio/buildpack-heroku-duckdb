@@ -4,7 +4,7 @@ A Heroku buildpack that installs the [DuckDB](https://duckdb.org/) CLI.
 
 ## What it does
 
-This buildpack installs the [DuckDB CLI](https://duckdb.org/docs/installation/) (v1.4.2 by default) to `/app/bin/duckdb` during the Heroku build process. It uses the official DuckDB installer which automatically detects your platform.
+This buildpack installs the [DuckDB CLI](https://duckdb.org/docs/installation/) to `/app/bin/duckdb` during the Heroku build process. It uses the official DuckDB installer which automatically detects your platform.
 
 ## Usage
 
@@ -36,12 +36,12 @@ After deploying, you can verify DuckDB is installed:
 heroku run duckdb --version -a myapp
 ```
 
-### Pinning a specific version
+### Setting the DuckDB version
 
-By default, the buildpack installs DuckDB v1.4.2. To use a different version, set the `DUCKDB_VERSION` config var:
+The `DUCKDB_VERSION` config var is required. The build will fail if it is not set.
 
 ```bash
-heroku config:set DUCKDB_VERSION=1.1.0 -a myapp
+heroku config:set DUCKDB_VERSION=1.5.1 -a myapp
 ```
 
 Then trigger a new build by deploying again.
