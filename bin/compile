@@ -2,8 +2,9 @@
 
 BUILD_DIR=$1
 CACHE_DIR=$2
+ENV_DIR=$3
 
-export DUCKDB_VERSION="${DUCKDB_VERSION:-1.4.2}"
+export DUCKDB_VERSION=$(cat "${ENV_DIR}/DUCKDB_VERSION") || { echo "-----> Error: DUCKDB_VERSION config var is not set"; exit 1; }
 
 echo "-----> Installing DuckDB CLI v${DUCKDB_VERSION}"
 
